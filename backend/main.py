@@ -171,6 +171,12 @@ async def legacy_work(slug: str):
     return RedirectResponse(f"/code/{slug.strip('/')}", status_code=301)
 
 
+# The koi pond piece was replaced by the lava lamp.
+@app.get("/art/koi-pond")
+async def legacy_koi_pond():
+    return RedirectResponse("/art/lava-lamp", status_code=301)
+
+
 # Serve frontend static files (JS, CSS, assets)
 if STATIC_DIR.exists():
     app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")

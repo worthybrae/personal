@@ -1,7 +1,7 @@
 import type { ArtPiece } from '@/lib/art'
 import { LiveStreamPlayer } from './LiveStreamPlayer'
 import { markLoaded } from '@/lib/fadeIn';
-import { KoiPond } from '@/components/KoiPond'
+import { LavaLamp } from '@/components/LavaLamp'
 
 export function ArtMedia({ piece, fill = false }: { piece: ArtPiece; fill?: boolean }): JSX.Element | null {
   if (piece.slug === 'livestream-art') {
@@ -14,7 +14,7 @@ export function ArtMedia({ piece, fill = false }: { piece: ArtPiece; fill?: bool
     )
   }
 
-  if (piece.slug === 'koi-pond') return <KoiPond fill={fill} />
+  if (piece.slug === 'lava-lamp') return <LavaLamp fill={fill} />
 
   if (piece.videoUrl) {
     return piece.videoUrl.includes('youtube.com') ? (
