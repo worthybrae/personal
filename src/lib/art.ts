@@ -29,12 +29,11 @@ export const ART_PIECES: ArtPiece[] = [
     tech: ['Rust', 'Python', 'OpenCV', 'FFmpeg', 'HLS'],
   },
   {
-    slug: 'koi-pond',
-    name: 'KOI POND',
-    description: 'A LIVING POND BEHIND THE CHAT',
-    summary: 'A pixel-art koi pond made as a backdrop for Claude Code, drawn live here. Fish swim slow loops through water where pools of light and shade sway, under lily pads that drift off one edge and back on at the other, bumping off each other as they go. The pond follows New York: it rains and snows when the city does, darkens at sunset, and glowing fish come out at night. Every motion runs on the clock, so the pond is the same wherever you look at it.',
-    githubUrl: 'https://github.com/worthybrae/koi-pond',
-    tech: ['TypeScript', 'SVG', 'CSS Animation', 'Open-Meteo'],
+    slug: 'lava-lamp',
+    name: 'LAVA LAMP',
+    description: 'A LAVA LAMP BEHIND THE CHAT',
+    summary: 'A pixel-art lava lamp made as a backdrop for Claude Code, drawn live here on the GPU. Two waxes, one pooled at the bottom and one gathered along the top, rise and sink as solid blobs lit from the bulb below, in hard-edged pixels and ordered dithering with no blur, so the chat stays easy to read over it. In Claude the lamp runs hotter while Claude works and the two waxes mix as the chat goes on. Here they pour in apart and mix the longer you watch.',
+    tech: ['TypeScript', 'WebGL', 'GLSL'],
   },
 ];
 

@@ -17,7 +17,7 @@ import type { MenuEntryKey } from '@/components/Dashboard/useTerrainAnimation';
 import SeoContent from '@/components/SeoContent';
 import { useSeo } from '@/hooks/useSeo';
 import { ArtMedia } from '@/components/LiveStream/ArtMedia';
-import { KoiFishGallery, KoiInstall } from '@/components/KoiExtras';
+import { LavaWaxes } from '@/components/LavaExtras';
 import { LivestreamArticle } from '@/components/Art/LivestreamArticle';
 import { LivestreamArtHero, LivestreamArtScrollRegion } from '@/components/LiveStream/LivestreamArtHero';
 import { AiArchitectureArticle, AiArchitectureHero } from '@/components/Art/AiArchitectureArticle';
@@ -31,7 +31,7 @@ import { markLoaded } from '@/lib/fadeIn';
 // internal names predate the rename. Old /feed and /work/* links redirect
 // (see App.tsx and backend/main.py).
 // Art pieces shown full screen under the header, with their write-up below.
-const FULL_BLEED_ART = new Set(['livestream-art', 'koi-pond']);
+const FULL_BLEED_ART = new Set(['livestream-art', 'lava-lamp']);
 
 type Page = 'home' | 'feed' | 'art' | 'music' | 'about' | 'work-detail' | 'art-detail';
 
@@ -530,12 +530,12 @@ export default function Home() {
     const artIcons: Record<string, string> = {
       'ai-architecture': '{*}',
       'livestream-art': '[o]',
-      'koi-pond': '><>',
+      'lava-lamp': '(o)',
     };
     const artDescs: Record<string, string> = {
       'ai-architecture': 'GENERATIVE AI VIDEOS',
       'livestream-art': 'COMPUTER VISION VIDEOS',
-      'koi-pond': 'LIVE PIXEL ART',
+      'lava-lamp': 'LIVE PIXEL ART',
     };
     const artItems = ART_PIECES.map((a) => ({
       text: a.name, url: `/art/${a.slug}`,
@@ -1010,12 +1010,7 @@ export default function Home() {
               <>
                 <div className="text-xs tracking-[0.3em] uppercase mt-10 mb-3 opacity-40 text-left" style={{ fontFamily: monoFont }}>SUMMARY</div>
                 <PretextSummary text={displayArtPiece.summary} />
-                {displayArtPiece.slug === 'koi-pond' && (
-                  <>
-                    <KoiInstall />
-                    <KoiFishGallery />
-                  </>
-                )}
+                {displayArtPiece.slug === 'lava-lamp' && <LavaWaxes />}
                 <div className="text-xs tracking-[0.3em] uppercase mt-10 mb-3 opacity-40 text-left" style={{ fontFamily: monoFont }}>TOOLS</div>
                 <TechTags tags={displayArtPiece.tech} />
               </>
