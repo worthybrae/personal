@@ -32,8 +32,9 @@ export const ART_PIECES: ArtPiece[] = [
     slug: 'lava-lamp',
     name: 'LAVA LAMP',
     description: 'A LAVA LAMP BEHIND THE CHAT',
-    summary: 'A pixel-art lava lamp made as a backdrop for Claude Code, drawn live here on the GPU. Two waxes, one pooled at the bottom and one gathered along the top, rise and sink as solid blobs lit from the bulb below, in hard-edged pixels and ordered dithering with no blur, so the chat stays easy to read over it. In Claude the lamp runs hotter while Claude works and the two waxes mix as the chat goes on. Here they pour in apart and mix the longer you watch.',
-    tech: ['TypeScript', 'WebGL', 'GLSL'],
+    summary: 'A pixel-art lava lamp made as a backdrop for Claude Code, drawn live here on the GPU. Two waxes of any colour, one pooled at the bottom and one gathered along the top, rise and sink as solid blobs lit from the bulb below, in hard-edged pixels and ordered dithering with no blur, so the chat stays easy to read over it. In Claude each chat gets two random waxes, the lamp runs hotter while Claude works and warms up the more you talk, and the waxes mix as the chat goes on. Here they pour in apart and mix the longer you watch.',
+    githubUrl: 'https://github.com/worthybrae/lava-lamp',
+    tech: ['TypeScript', 'WebGL', 'GLSL', 'OKLCH'],
   },
 ];
 

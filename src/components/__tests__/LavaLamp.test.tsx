@@ -2,10 +2,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getArtPiece } from '@/lib/art'
 import { frameAt } from '@/lib/lava/lamp'
-import { PALETTES } from '@/lib/lava/palettes'
+import { wax } from '@/lib/lava/color'
 import { getWaxes, mixedAt, pourWaxes } from '@/lib/lava/waxes'
 import { ArtMedia } from '../LiveStream/ArtMedia'
-import { LavaWaxes } from '../LavaExtras'
+import { LavaInstall, LavaWaxes } from '../LavaExtras'
 
 describe('LavaLamp', () => {
   afterEach(() => vi.restoreAllMocks())
@@ -35,16 +35,33 @@ describe('LavaLamp', () => {
   })
 })
 
+describe('lava colours', () => {
+  it('gives every hue ten shades, darkest first, on screen', () => {
+    for (let h = 0; h < 1; h += 1 / 36) {
+      const shades = Array.from({ length: 10 }, (_, i) => wax(h, i))
+      shades.flat().forEach((v) => expect(v).toBeGreaterThanOrEqual(0))
+      shades.flat().forEach((v) => expect(v).toBeLessThanOrEqual(1))
+      const light = shades.map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b)
+      for (let i = 1; i < 10; i++) expect(light[i]).toBeGreaterThan(light[i - 1])
+    }
+  })
+})
+
 describe('LavaWaxes', () => {
-  it('pours the wax picked for the top or bottom', () => {
-    act(() => pourWaxes(0, 1))
+  it('turns a wax to the hue picked, and Shuffle pours a pair apart', () => {
+    act(() => pourWaxes(0.1, 0.6))
     render(<LavaWaxes />)
-    const ocean = PALETTES.findIndex((p) => p.name === 'ocean')
-    const gold = PALETTES.findIndex((p) => p.name === 'gold')
-    fireEvent.click(screen.getAllByRole('button', { name: /ocean/i })[0])
-    expect(getWaxes()).toMatchObject({ top: ocean, bottom: 1 })
-    fireEvent.click(screen.getAllByRole('button', { name: /gold/i })[1])
-    expect(getWaxes()).toMatchObject({ top: ocean, bottom: gold })
-    expect(screen.getAllByRole('button', { name: /gold/i })[1]).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.change(screen.getByRole('slider', { name: /top wax hue/i }), { target: { value: '200' } })
+    expect(getWaxes().top).toBeCloseTo(200 / 360)
+    expect(getWaxes().bottom).toBeCloseTo(0.6)
+    fireEvent.click(screen.getByRole('button', { name: /shuffle/i }))
+    const { top, bottom } = getWaxes()
+    const gap = Math.abs(top - bottom)
+    expect(Math.min(gap, 1 - gap)).toBeGreaterThan(0.19)
+  })
+
+  it('shows how to install the lamp from its marketplace', () => {
+    render(<LavaInstall />)
+    expect(screen.getByText('/plugin install lava --marketplace worthybrae/lava-lamp')).toBeInTheDocument()
   })
 })

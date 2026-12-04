@@ -55,3 +55,8 @@
 .media-fade { opacity: 0; transition: opacity .6s ease-out; animation: media-fade-fallback .6s ease-out 3s forwards; }
 .media-fade.is-loaded { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .media-fade { transition: none; animation-duration: 0s; } }
+
+/* The lava lamp's hue sliders: the colour wheel as the track, a plain thumb. */
+.lava-hue { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; cursor: pointer; }
+.lava-hue::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #000; }
+.lava-hue::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #000; }

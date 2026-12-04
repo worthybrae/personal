@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { FRAGMENT, PIXEL, VERTEX, frameAt } from '@/lib/lava/lamp';
-import { PALETTES } from '@/lib/lava/palettes';
+import { roomDark, wax } from '@/lib/lava/color';
 import { getWaxes, mixedAt, subscribeWaxes } from '@/lib/lava/waxes';
 
 /** Frames a second: the mod's rate, plenty for wax. */
@@ -52,7 +52,8 @@ function setUp(canvas: HTMLCanvasElement) {
   };
 }
 
-const flat = (rows: readonly (readonly number[])[]) => new Float32Array(rows.flat());
+/** The ten shades of a hue's wax, as the shader takes them. */
+const shades = (hue: number) => new Float32Array(Array.from({ length: 10 }, (_, i) => wax(hue, i)).flat());
 
 /** The pixel-art lava lamp from the Claude Code backdrop mod, drawn live with WebGL. The two waxes come from
  *  the shared store in lib/lava/waxes, so the picker under the piece can pour new ones. */
@@ -72,12 +73,10 @@ export function LavaLamp({ fill = false }: { fill?: boolean }): JSX.Element {
     const pour = () => {
       if (!lamp) return;
       const { gl } = lamp;
-      const top = PALETTES[waxes.top];
-      const bottom = PALETTES[waxes.bottom];
-      gl.uniform3fv(lamp.top, flat(top.wax));
-      gl.uniform3fv(lamp.bottom, flat(bottom.wax));
+      gl.uniform3fv(lamp.top, shades(waxes.top));
+      gl.uniform3fv(lamp.bottom, shades(waxes.bottom));
       // the liquid takes the top's tint
-      gl.uniform3fv(lamp.room, new Float32Array(top.room));
+      gl.uniform3fv(lamp.room, new Float32Array(roomDark(waxes.top)));
     };
 
     const draw = (now: number) => {
